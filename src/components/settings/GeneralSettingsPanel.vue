@@ -118,6 +118,29 @@ onMounted(() => {
 
       <div class="setting-row">
         <div class="setting-name">
+          Negative cache TTL (s)
+        </div>
+        <div class="setting-control">
+          <v-text-field
+            v-model.number="form.negative_cache_ttl"
+            aria-label="Negative cache TTL (s)"
+            type="number"
+            min="0"
+            step="1"
+            density="compact"
+            variant="outlined"
+            hide-details
+            class="control-input"
+          />
+          <p class="setting-desc">
+            TTL advertised via SOA for locally generated NODATA responses. Defaults to 3600 seconds (one hour). Set to 0 to prevent negative caching. Forwarded replies are unchanged.
+          </p>
+        </div>
+      </div>
+      <v-divider />
+
+      <div class="setting-row">
+        <div class="setting-name">
           Drop private PTR
         </div>
         <div class="setting-control">

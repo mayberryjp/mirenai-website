@@ -313,6 +313,7 @@ export interface Settings {
   forward_timeout: number;
   default_action: "deny" | "forward";
   ipv6_enabled: boolean;
+  negative_cache_ttl: number;
   refresh_seconds: number;
   query_flush_seconds: number;
   log_queries: boolean;

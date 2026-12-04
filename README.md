@@ -60,6 +60,11 @@ See the mirenai frontend-integration spec for the full contract. Notes:
 
 - No auth; CORS is open.
 - Errors are mapped on the stable `code` field, not the human message.
+- **Settings > General** exposes `negative_cache_ttl` below IPv6 support through
+  `GET /settings` and `PUT /settings`. The backend default is 3600 seconds (one
+  hour); 0 prevents negative caching. This controls the SOA TTL advertised for
+  locally generated NODATA responses, not forwarded replies. Requires a backend
+  supporting `negative_cache_ttl`.
 - **Settings > Notifications** (`/settings/notifications`) configures Discord
   discovery alerts through `GET /settings` and changed-field `PUT /settings`.
   The webhook is masked by default and kept only in memory; disabling retains

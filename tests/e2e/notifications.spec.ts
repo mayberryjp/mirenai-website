@@ -6,6 +6,7 @@ test("notification settings route masks, saves, restores, disables, and clears D
   let settings: Settings = {
     cache_enabled: true, cache_max_ttl: 3600, cache_min_ttl: 0, cache_max_entries: 1000,
     forward_timeout: 5, default_action: "forward", ipv6_enabled: true,
+    negative_cache_ttl: 3600,
     refresh_seconds: 10, query_flush_seconds: 10, log_queries: true, drop_private_ptr: true,
     discord_notifications_enabled: false, discord_webhook_url: "",
     discord_query_types: { A: true, AAAA: true, PTR: true, MX: true, TXT: true }

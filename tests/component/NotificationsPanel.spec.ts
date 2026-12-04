@@ -14,6 +14,7 @@ const url = "https://discord.com/api/webhooks/123456/TEST_token-1";
 const defaults: Settings = {
   cache_enabled: true, cache_max_ttl: 3600, cache_min_ttl: 0, cache_max_entries: 1000,
   forward_timeout: 5, default_action: "forward", ipv6_enabled: true,
+  negative_cache_ttl: 3600,
   refresh_seconds: 10, query_flush_seconds: 10, log_queries: true, drop_private_ptr: true,
   discord_notifications_enabled: false, discord_webhook_url: "",
   discord_query_types: { TXT: true, AAAA: true, TYPE65280: true, PTR: true, MX: true, A: true, DNSKEY: true }
@@ -372,5 +373,22 @@ describe("Discord notification settings", () => {
     expect(body).not.toHaveProperty("discord_notifications_enabled");
     expect(body).not.toHaveProperty("discord_query_types");
     expect(body).toHaveProperty("default_action", "forward");
+  });
+});
+
+describe("General negative cache settings", () => {
+  it.each([120, 0])("loads the TTL below IPv6 and saves %s seconds as a number", async (ttl) => {
+    const wrapper = mount(GeneralSettingsPanel, { global: { plugins: [createPinia()], stubs } });
+    await flushPromises();
+    const names = wrapper.findAll(".setting-name").map((name) => name.text());
+    expect(names[names.indexOf("IPv6 (AAAA) support") + 1]).toBe("Negative cache TTL (s)");
+    const input = wrapper.get<HTMLInputElement>('[aria-label="Negative cache TTL (s)"] input');
+    expect(input.element.value).toBe("3600");
+    await input.setValue(String(ttl));
+    await wrapper.get("button").trigger("click");
+    await flushPromises();
+    expect(updateSettings).toHaveBeenCalledWith(expect.objectContaining({ negative_cache_ttl: ttl }));
+    expect(input.element.value).toBe(String(ttl));
+    expect(wrapper.text()).toContain("Settings saved.");
   });
 });
